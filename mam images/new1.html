@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    n <title>Gayatri Kadhao Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            
+            font-family: Arial, Helvetica, sans-serif;
+            color: lightgray;
+            scroll-behavior: smooth;
+        }
+
+        /* Background video */
+        .back-vid {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+            object-fit: cover;
+            mix-blend-mode: overlay;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            height: 70px;
+            background-color: rgba(255, 255, 255, 0.534);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px #a5c3eba2;
+            z-index: 999;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-logo img {
+            width: 160px;
+            margin-right: 10px;
+        }
+
+        .header-logo h1 {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        nav a {
+            margin-left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #72a1de;
+        }
+
+        /* media query */
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+                height: 60px;
+            }
+
+            .header-logo img {
+                width: 130px;
+            }
+
+            .header-logo h1 {
+                font-size: 1.3rem;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                flex-direction: column;
+                height: auto;
+                padding: 10px 15px;
+            }
+
+            .header-logo {
+                margin-bottom: 8px;
+            }
+
+            .header-logo img {
+                width: 110px;
+            }
+
+            .header-logo h1 {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background-color: rgba(0, 0, 0, 0.95);
+                height: 100%;
+                width: 200px;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 30px;
+                transition: right 0.3s ease;
+                z-index: 999;
+            }
+
+            nav a {
+                margin: 15px 20px;
+                font-size: 1rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            nav.active {
+                right: 0;
+            }
+        }
+
+        
+        /* home */
+
+.hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  
+}
+
+.hero-info {
+  z-index: 2;
+  width: 50%
+}
+
+.hero-info h1 {
+  font-size: 60px;
+  line-height: 70px;
+  margin-bottom: 30px;
+  font-weight: 700;
+  color: white;
+}
+.hero-info h2 {
+  font-size: 60px;
+  line-height: 70px;
+  margin-bottom: 30px;
+  font-weight: 700;
+  color: white;
+}
+
+
+.hero-info h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.red-black-blend {
+  background: linear-gradient(270deg, #ff0000, #000000, #8b0000, #000000);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: blendMove 6s ease infinite;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+@keyframes blendMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Cursor */
+.cursor {
+  display: inline-block;
+  color: red;
+  font-weight: 600;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.multiple-text {
+  background: linear-gradient(to right, #ff0000, #ffffff);
+  background-size: 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: animate-gradient 2.5s linear infinite;
+}
+
+@keyframes animate-gradient {
+  to {
+    background-position: 200%;
+  }
+}
+
+/* Social Media */
+.social-media {
+  margin: 30px 0;
+}
+
+.social-media a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 0.2rem solid var(--main-color);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: var(--main-color);
+  margin: 0 10px;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.social-media a:hover {
+  transform: scale(1.2) translateY(-8px);
+  background-color: var(--main-color);
+  color: var(--bg-color);
+  box-shadow: 0 0 15px var(--main-color);
+}
+
+/* Button */
+.hero-info button {
+  color: white;
+  padding: 15px 35px;
+  border-radius: 10px;
+  border: 1px solid var(--main-color);
+ background: linear-gradient(to right, #8b0000, #000);
+  box-shadow: 0 0 5px var(--main-color);
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+.hero-info button:hover {
+  box-shadow: 0 0 15px var(--main-color);
+  background-color: var(--main-color);
+  color: white;
+    transform: scale(1.2) translateY(-8px);
+}
+
+/* Video Box */
+.skills-video-box {
+  position: absolute;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ 
+}
+
+.skills-video {
+  height: 600px;
+  max-width: 100%;
+  mix-blend-mode: lighten;
+}
+
+/* Scroll Down */
+.scroll-down {
+  height: 50px;
+  width: 30px;
+  border: 2px solid lightgray;
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.scroll-down::before,
+.scroll-down::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  height: 10px;
+  width: 10px;
+  transform: translate(-50%, -100%) rotate(45deg);
+  border: 2px solid lightgray;
+  border-top: transparent;
+  border-left: transparent;
+  animation: scroll-down 2s ease-in-out infinite;
+}
+
+.scroll-down::before {
+  top: 30%;
+  animation-delay: 0.5s;
+}
+
+@keyframes scroll-down {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  60% { opacity: 1; }
+  100% {
+    top: 90%;
+    opacity: 0;
+  }
+}
+/* media query */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    height: auto;
+    padding: 50px 20px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-info {
+    order: 2;
+  }
+
+  .hero-info h1 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  .hero-info h2 {
+    font-size: 20px;
+  }
+
+  .hero-info button {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+
+  .skills-video-box {
+    position: relative;
+    order: 1;
+    right: 0;
+    margin-bottom: 30px;
+    justify-content: center;
+  }
+
+  .skills-video {
+    height: auto;
+    width: 90%;
+  }
+
+  .social-media {
+    margin-top: 20px;
+  }
+
+  .social-media a {
+    margin: 0 8px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-info h1 {
+    font-size: 32px;
+    line-height: 42px;
+  }
+
+  .hero-info h2 {
+    font-size: 18px;
+  }
+
+  .hero-info button {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  .social-media a {
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
+    margin: 0 6px;
+  }
+
+  .scroll-down {
+    height: 40px;
+    width: 24px;
+  }
+
+  .skills-video {
+    height: auto;
+    width: 100%;
+  }
+}
+
+      /* About heading */
+        .about-heading {
+            text-align: center;
+            font-size: 2.0rem;
+            font-weight: 900;
+            padding: 5px 30px;
+            display: inline-block;
+            color: #fff;
+            background: linear-gradient(to right, #8b0000, #000);
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(139, 0, 0, 0.6);
+            margin: 40px auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideDown 0.8s ease-out;
+           /* margin: 0 0 0 27rem;*/
+        }
+
+        .about-heading:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.35);
+        }
+
+        .info-section {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            /*margin-top: 100px;*/
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            gap: 20px;
+            width: 90%;
+            height: 100%;
+            margin-top: 30px;
+           
+            text-align: center;
+        }
+
+        .card {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            position: relative;
+            width: auto;
+            height: 40vh;
+            overflow: hidden;
+            border: 1px solid gray;
+            background-color: #000000b7;
+            border-radius: 20px;
+            transition: 0.5s;
+        }
+
+        .card h1 {
+            position: absolute;
+            margin: 0;
+            bottom: 40%;
+            left: 5%;
+            font-size: 25px;
+            z-index: 1;
+            color: lightgray;
+        }
+
+        .card p {
+            position: absolute;
+            bottom: 3%;
+            left: 5%;
+            z-index: 1;
+            max-width: 300px;
+            color: gray;
+            font-size: 13px;
+            line-height: 20px;
+        }
+
+        .card img {
+            width: 80%;
+            height: 50%;
+            object-fit: cover;
+        }
+
+        .card video {
+            margin-top: 10%;
+            width: 70%;
+            height: 50%;
+            object-fit: cover;
+            mix-blend-mode: lighten;
+        }
+
+        .card button {
+            position: absolute;
+            bottom: 5%;
+            left: 5%;
+            padding: 10px 25px;
+            padding-top: 0.1rem;
+            border: 1px solid gray;
+            background-color: #000000;
+            color: gray;
+            border-radius: 20px;
+            box-shadow: 0 0 5px lightgray;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            box-shadow: 0 0 15px lightgray;
+            opacity: 0.7;
+        }
+
+        .card:hover {
+            box-shadow: 0 0 15px rgb(211, 211, 211);
+        }
+
+        .card:nth-child(3) {
+            grid-row: span 2;
+            height: 83vh;
+        }
+
+        .card:nth-child(3) p {
+            bottom: 12%;
+        }
+
+        .card:nth-child(3) h1 {
+            bottom: 21%;
+        }
+
+        .card:nth-child(4) {
+            grid-column: span 2;
+        }
+
+        .card:nth-child(4) p {
+            max-width: 650px;
+        }
+
+        .card:nth-child(4) h1 {
+            bottom: 35%;
+        }
+        /* media query */
+        @media (max-width: 768px) {
+    .info-cards {
+        grid-template-columns: auto auto; 
+        margin-left: 9rem; 
+    }
+
+    .card {
+        height: 35vh; 
+    }
+
+    .card:nth-child(3) {
+        grid-row: span 1;
+        height: 45vh;
+    }
+
+    .card:nth-child(4) {
+        grid-column: span 2;
+    }
+
+    .card h1 {
+        font-size: 20px;
+    }
+
+    .card p {
+        font-size: 12px;
+        max-width: 90%;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .info-cards {
+        grid-template-columns: auto; 
+        margin-left: 8rem;
+    }
+
+    .card {
+        height: 30vh;
+    }
+
+    .card:nth-child(3) {
+        height: 40vh;
+    }
+
+    .card:nth-child(4) {
+        grid-column: span 1;
+    }
+
+    .card h1 {
+        font-size: 18px;
+    }
+
+    .card p {
+        font-size: 11px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .about-heading {
+        font-size: 1.5rem;
+        padding: 5px 20px;
+    }
+}
+        /* skillsset */
+        .skills-heading {
+         text-align: center;
+            font-size: 2.0rem;
+            font-weight: 900;
+            padding: 5px 30px;
+            display: inline-block;
+            color: #fff;
+            background: linear-gradient(to right, #8b0000, #000);
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(139, 0, 0, 0.6);
+            margin: 40px auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .skills {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .skills h1 {
+            font-size: 3rem;
+            color: #00e5ff;
+            margin-bottom: 20px;
+        }
+
+        .skills p {
+            font-size: 1rem;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            line-height: 1.5;
+            color: #eee;
+        }
+
+        .skills-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .skill {
+            background-color: #ff9800;
+            width: 75px;
+            border-radius: 45px 45px 10px 10px;
+            padding: 20px 5px 25px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 150px;
+        }
+        .skill img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background-color: #f2e7de;
+            border-radius: 50%;
+            padding: 8px;
+            margin-bottom: 9px;
+        }
+
+        .skill span {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+        }
+
+        .skill-card {
+            background-color: #ff9800;
+            border-radius: 50px 50px 10px 10px;
+            padding: 25px 10px;
+            min-height: 130px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            cursor: pointer;
+        }
+
+        @keyframes slowShake {
+            0% {
+                transform: translateY(0);
+            }
+
+            25% {
+                transform: translateY(-8px);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
+
+            75% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .skill {
+            background: linear-gradient(145deg, #1a0000, #ff1a1a);
+            width: 75px;
+            border-radius: 45px 45px 10px 10px;
+            padding: 20px 5px 25px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 150px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .skill-card {
+            background: linear-gradient(145deg, #1a0000, #e60000);
+            border-radius: 50px 50px 10px 10px;
+            padding: 25px 10px;
+            min-height: 130px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.6);
+        }
+
+
+        .skill:hover {
+            animation: slowShake 1.2s ease-in-out infinite;
+        }
+
+        .skill-card i {
+            font-size: 2rem;
+            color: #231b18;
+            background-color: #f2e7de;
+            padding: 12px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .skill-card span {
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .skill-desc {
+            color: #fff;
+            font-size: 0.75rem;
+            margin-top: 10px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        .skill-card.expanded .skill-desc {
+            max-height: 100px;
+            opacity: 1;
+        }
+
+        /* brain */
+        .skills-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .skills-box {
+            width: 100%;
+            height: 90vh;
+            position: relative;
+            display: flex;
+            align-items: start;
+            justify-content: center;
+            mix-blend-mode: lighten;
+            opacity: 0.7;
+            margin-bottom: 60px;
+        }
+
+        .skills-image {
+            width: 70%;
+            mix-blend-mode: difference;
+        }
+
+        .Designer {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            top: 25%;
+            left: 5%;
+            max-width: 300px;
+        }
+
+        .Designer h1 {
+            font-size: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .Designer p {
+            line-height: 23px;
+        }
+
+
+        .coder {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            top: 25%;
+            right: 5%;
+            max-width: 300px;
+        }
+
+        .coder h1 {
+            font-size: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .coder p {
+            line-height: 23px;
+        }
+
+
+
+        .coder-text {
+
+            font-size: 50px;
+        }
+
+        /* SLIDER  */
+
+        .slider {
+            --width: 110px;
+            --height: 100px;
+            --quantity: 9;
+
+            position: absolute;
+            bottom: 5%;
+            right: 20%;
+            width: 60%;
+            height: var(--height);
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, #000 10% 90%, transparent);
+            mix-blend-mode: difference;
+            opacity: 0.7;
+
+            margin-top: 40px;
+            /* slider se upar space ke liye */
+        }
+
+        .slider .list {
+            display: flex;
+            width: 100%;
+            min-width: calc(var(--width) * var(--quantity));
+            position: relative;
+        }
+
+        .slider .list .item {
+            width: var(--width);
+            height: var(--height);
+            position: absolute;
+            left: 100%;
+            animation: autoRun 10s linear infinite;
+            transition: filter 0.5s;
+            animation-delay: calc((10s / var(--quantity)) * (var(--position) - 1) - 10s) !important;
+        }
+
+        .slider .list .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @keyframes autoRun {
+            from {
+                left: 100%;
+            }
+
+            to {
+                left: calc(var(--width) * -1);
+            }
+        }
+
+        .slider:hover .item {
+            animation-play-state: paused !important;
+            filter: grayscale(1);
+        }
+
+        .slider .item:hover {
+            filter: grayscale(0);
+        } 
+        /* media query */
+  
+
+   /* Project section */
+       .my-projects-heading {
+            text-align: center;
+            font-size: 2.0rem;
+            font-weight: 900;
+            padding: 5px 30px;
+            display: inline-block;
+            color: #fff;
+            background: linear-gradient(to right, #8b0000, #000);
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(139, 0, 0, 0.6);
+            margin: 0 0 0 37rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideDown 0.8s ease-out;
+}
+
+        .project-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 70px auto 60px;
+            padding: 0 20px;
+        }
+
+        .project-vidbox img {
+            width: 520px;
+            height: 300px;
+            border-radius: 30px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            max-width: 500px;
+            color: lightgray;
+        }
+
+        .project-info h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .project-info button {
+            color: white;
+            padding: 10px 25px;
+            border-radius: 10px;
+            border: 1px solid #ffffff81;
+             background: linear-gradient(to right, #8b0000, #000);
+            box-shadow: 0 0 5px #72a1de81;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .project-info button:hover {
+            opacity: 0.8;
+            box-shadow: 0 0 15px #72a1de81;
+        }
+
+        /* media query */
+        @media (max-width: 768px) {
+            .project-card {
+                flex-direction: column;
+                margin: 80px auto 40px;
+                padding: 0 10px;
+            }
+
+            .project-vidbox {
+                order: 1;
+                width: 100%;
+                text-align: center;
+            }
+
+            .project-info {
+                order: 2;
+                max-width: 90%;
+                text-align: center;
+                margin-top: 15px;
+            }
+
+            .project-vidbox img {
+                width: 90%;
+                height: auto;
+                border-radius: 20px;
+            }
+
+            .my-projects-heading {
+                font-size: 28px;
+                margin-top: 80px;
+                margin-bottom: 30px;
+            }
+
+            .project-info h1 {
+                font-size: 22px;
+            }
+
+            .project-info p {
+                font-size: 14px;
+            }
+
+            .project-info button {
+                padding: 8px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .project-card {
+                flex-direction: column;
+                margin: 60px auto 30px;
+                padding: 0 10px;
+            }
+
+            .project-vidbox {
+                order: 1;
+                width: 100%;
+                text-align: center;
+            }
+
+            .project-info {
+                order: 2;
+                max-width: 100%;
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .project-vidbox img {
+                width: 100%;
+                height: auto;
+                border-radius: 15px;
+            }
+
+            .my-projects-heading {
+                font-size: 24px;
+                margin-top: 60px;
+                margin-bottom: 20px;
+            }
+
+            .project-info h1 {
+                font-size: 20px;
+            }
+
+            .project-info p {
+                font-size: 13px;
+            }
+
+            .project-info button {
+                padding: 8px 18px;
+                font-size: 13px;
+            }
+        }
+
+
+        /* Contact section */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 60px 20px;
+
+        }
+
+        .form-section {
+            padding: 30px;
+            border-radius: 20px;
+            flex: 1;
+            max-width: 450px;
+            margin-right: 40px;
+        }
+
+        .form-section h2 {
+            font-size: 16px;
+            color: #9c9cde;
+            margin-bottom: 5px;
+        }
+
+        .form-section h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .form-section label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+
+        .form-section input,
+        .form-section textarea {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background-color: #261c43;
+            color: white;
+        }
+
+        .form-section textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .form-section button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            background-color: #302050;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .form-section button:hover {
+            background-color: #403060;
+        }
+
+        .image-section {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .rotating-image {
+            width: 280px;
+            height: 280px;
+            animation: spin 10s linear infinite;
+            border-radius: 50%;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotateY(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        /* media query */
+        @media (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+                padding: 40px 15px;
+                text-align: center;
+            }
+
+            .form-section {
+                max-width: 100%;
+                margin-right: 0;
+                margin-bottom: 30px;
+            }
+
+            .form-section h1,
+            .form-section h2,
+            .form-section label {
+                text-align: center;
+            }
+
+            .image-section {
+                justify-content: center;
+            }
+
+            .rotating-image {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-container {
+                padding: 30px 10px;
+                text-align: center;
+            }
+
+            .form-section {
+                padding: 20px;
+                margin-left: 6rem;
+            }
+
+            .form-section h1,
+            .form-section h2,
+            .form-section label {
+                text-align: center;
+            }
+
+            .form-section h1 {
+                font-size: 24px;
+            }
+
+            .form-section h2 {
+                font-size: 14px;
+            }
+
+            .rotating-image {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        /* Footer */
+              .my-contact-heading {
+            text-align: center;
+            font-size: 2.0rem;
+            font-weight: 900;
+            padding: 5px 30px;
+            display: inline-block;
+            color: #fff;
+            background: linear-gradient(to right, #8b0000, #000);
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(139, 0, 0, 0.6);
+            margin: 0 0 0 37rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideDown 0.8s ease-out;
+}
+        .footer {
+            padding: 20px 0 20px 0;
+            height: 1rem;
+            margin-top: 0;
+        }
+
+        .footer .social {
+            text-align: center;
+            padding-bottom: 0px;
+            margin-top: -5px;
+        }
+
+        .footer .social a {
+            font-size: 25px;
+            color: var(--main-color);
+            border: 2px solid var(--main-color);
+            width: 42px;
+            height: 42px;
+            line-height: 42px;
+            display: inline-block;
+            text-align: center;
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .footer .social a:hover {
+            transform: scale(1.2) translateY(-10px);
+            background: var(--main-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px var(--main-color);
+        }
+
+        .footer .copyright {
+            text-align: center;
+            font-size: 1.6rem;
+            color: var(--text-color);
+            margin-top: 10px;
+        }
+
+        .footer p {
+            padding-bottom: 2rem;
+        }
+
+        /* media query */
+        @media (max-width: 768px) {
+            .footer .social a {
+                font-size: 22px;
+                width: 38px;
+                height: 38px;
+                line-height: 38px;
+                margin: 0 8px;
+            }
+
+            .footer .copyright {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Mobile (≤480px) */
+        @media (max-width: 480px) {
+            .footer {
+                padding: 15px 0;
+                height: auto;
+            }
+
+            .footer .social a {
+                font-size: 20px;
+                width: 34px;
+                height: 34px;
+                line-height: 34px;
+                margin: 0 6px;
+            }
+
+            .footer .copyright {
+                font-size: 1.2rem;
+            }
+
+            .footer p {
+                padding-bottom: 1rem;
+            }
+        }
+        /*Gallary*/
+        .first10
+        {
+          align-content: center;
+          display: flex;
+          margin: auto;
+          justify-content: center;
+          pointer-events: all;
+        }
+        .big
+        {
+        flex-direction: column;
+        background: #ffffff27;
+        }
+        .small
+        {
+          flex-direction: row;
+          gap:50px;
+          justify-content: space-between;
+        }
+        .Gallary-heading{
+            text-align: center;
+            font-size: 2.0rem;
+            font-weight: 900;
+            /*padding: 5px 30px;*/
+            display: inline-block;
+            color: #fff;
+            background: linear-gradient(to right, #8b0000, #000);
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(139, 0, 0, 0.6);
+            margin: 40px auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideDown 0.8s ease-out;
+           /* margin: 0 0 0 27rem;*/
+        }
+        .img_1
+        {
+          width: 370px;
+          height: 250px;  
+          margin:10px;
+          margin-left: 20px;
+         overflow-x:hidden;
+          border-radius: 10%;
+          box-shadow: 0 0 15px red;
+        }
+        .img_1:hover
+        {
+           transform:scale(1.1);
+           transition-duration:0.4s ;
+        }
+        @media (max-width: 599px) {
+  .small {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+  }
+
+  .img_1 {
+    width: 400px;
+    height: 250px;
+  }
+}
+
+
+ @media (max-width: 450px) {
+  .small {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+  }
+
+  .img_1 {
+    width: 350px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 370px) {
+  .small {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+  }
+
+  .img_1 {
+    width: 300px;
+    height: 250px;
+  }
+}
+
+        </style>
+</head>
+
+<body  >
+    <!-- Background video -->
+    <video class="back-vid" autoplay loop muted playsinline src="./videos/galaxy.mp4"></video>
+   <header>
+    <div class="header-logo">
+        <img src="./images/Gayatri_Kadhao-removebg-preview.png" alt="Logo">
+        <h1>| Code With Chai</h1>
+    </div>
+
+
+    <!-- Navigation -->
+    <nav id="navMenu">
+        <a href="#">About</a>
+        <a href="#">Work</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+
+<!-- home -->
+  <section id="home" class="hero"  >
+    <div class="hero-info"  >
+      <h2>
+        Hi, I AM <br>
+        <span style="font-size: 55px;" class="red-black-blend">GAYATRI KADHAO</span>
+      </h2>
+      <!-- <h1>
+        <span class="red-black-blend">GAYATRI KADHAO</span>
+      </h1> -->
+      <h2>I'm <span class="typing-text multiple-text" id="typing-text"></span><span class="cursor">|</span></h2>
+
+      <div class="social-media"  >
+        <a href="http://www.facebook.com/gayatri_wasu_kadhao/" target="_blank">
+          <i class="fa-brands fa-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/gayatri_wasu_kadhao/" target="_blank">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.youtube.com/@psktechnologiespvtltd/" target="_blank">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/gayatrikadhao/" target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="https://twitter.com/gayatrikadhao/" target="_blank">
+          <i class="fa-brands fa-twitter"></i>
+        </a>
+      </div>
+
+      <a href="#projects">
+        <button><i class="fa-solid fa-paper-plane"></i> View My Work</button>
+      </a>
+    </div>
+
+    <div class="skills-video-box"   >
+      <video class="skills-video " autoplay loop muted playsinline src="videos/hero-video.mp4"></video>
+    </div>
+
+    <div class="scroll-down"></div>
+  </section>
+
+
+
+    <!-- about -->
+    <section   id="about" class="info-section">
+        <h1 class="section-title about-heading" style="font-family: 'Times New Roman', Times, serif;">About Me</h1>
+        <br>
+        <div class="info-cards"   >
+            <div class="card">
+                <h1 style="font-family: 'Times New Roman', Times, serif; margin-left: 8%;">Tech Stack</h1>
+                <p>Mastering the art of web storytelling with the powerful Text Stack: HTML, CSS, and JavaScript.</p>
+                <img src="./images/skills image.png" alt="">
+            </div>
+            <div class="card"  >
+                <h1 style="font-family: 'Times New Roman', Times, serif; margin-left: 8%;">Profession</h1>
+                <p>I specialize in a variety of languages, frameworks, and tools that allow me to build robust and
+                    scalable applications.</p>
+                <img src="./images/9babb4afd8351ddf31cdc73edbb336e9-removebg-preview.png" alt="">
+            </div>
+            <div class="card"  >
+                <h1 style="font-family: 'Times New Roman', Times, serif;">Hi there, I'm Gayatri Kadhao</h1>
+                <p style="font-weight: bold; color: grey;">I'm a UI/UX Developer and Creative Coder.</p>
+                <img src="./images/WhatsApp Image 2025-05-22 at 5.09.56 PM.jpeg" alt="" style="height: 400px;">
+                <button style="font-size: medium; color: #f6f0f0;"><i class='bx bx-send'></i> Contact Me</button>
+            </div>
+            <div class="card"  >
+                <h1 style="font-family: 'Times New Roman', Times, serif;">My Passion for Coding</h1>
+                <p>I love solving problems and building things through code. Programming isn't just my
+                    profession—it's my passion. I enjoy exploring new technologies, and enhancing my skills.</p>
+                <img src="./images/7bfd875e85fbbed980e9df59bcde8579-removebg-preview.png" alt=""
+                    style="height: 200px;width: 600px;">
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Skillset -->
+    <section id="skills" class="skills-section" >
+        <h1 class="section-title skills-heading">My Skills</h1>
+
+        <div class="skills-grid">
+            <div class="skill"><img src="./images/s1.png" alt="HTML"><span>HTML</span></div>
+            <div class="skill"><img src="./images/css.png" alt="CSS"><span>CSS</span></div>
+            <div class="skill"><img src="./images/js.png" alt="JavaScript"><span>JavaScript</span></div>
+            <div class="skill"><img src="./images/c.png" alt="C Language"><span>C Language</span></div>
+            <div class="skill"><img src="./images/c++.png" alt="C++"><span>C++</span></div>
+            <div class="skill"><img src="./images/wp.png" alt="Wordpress"><span>Wordpress</span></div>
+            <div class="skill"><img src="./images/mongo.png" alt="MongoDB"><span>MongoDB</span></div>
+            <div class="skill"><img src="./images/wp.png" alt="ExpressJS"><span>ExpressJS</span></div>
+            <div class="skill"><img src="./images/r.png" alt="ReactJS"><span>ReactJS</span></div>
+            <div class="skill"><img src="./images/nodejs.png" alt="NodeJS"><span>NodeJS</span></div>
+        </div>
+    </section>
+
+    <!-- brain -->
+    <div class="skills-box autoDisplay"    >
+        <img class="skills-image" src="images/digital brain (2).png" alt="">
+        <div class="Designer">
+            <h1 class="gradient">Designer <i class='bx bx-laptop'></i></h1>
+            <p>"I'm a creative designer with a passion for turning ideas into visually compelling experiences.
+                From sleek UI designs to engaging brand visuals, I blend aesthetics with usability to craft
+                designs that not only look good but also feel intuitive. Whether it's a website, mobile app, or
+                graphic element".
+            </p>
+        </div>
+        <div class="coder">
+            <h1 class="gradient">Coder <i class='bx bx-code-block'></i></h1>
+            <p>"I'm a passionate coder and creative thinker who loves building digital experiences that are both
+                functional and visually engaging. With a strong foundation in front-end technologies like HTML,
+                CSS, and JavaScript, and experience in frameworks like React,
+                responsive, and user-friendly code.</p>
+        </div>
+        <br><br>
+        <div class="slider" >
+            <div class="list">
+                <div class="item" style="--position: 1"><img src="./images/balpande logo.png" alt=""></div>
+                <div class="item" style="--position: 2"><img src="./images/cosdvl logo.webp" alt=""></div>
+                <div class="item" style="--position: 3"><img src="./images/mohanty logo.webp" alt=""></div>
+                <div class="item" style="--position: 4"><img src="./images/jci logo.png" alt=""></div>
+                <div class="item" style="--position: 5"><img src="./images/nadpurlab service logo.png" alt=""></div>
+                <div class="item" style="--position: 6"><img src="./images/revovl logo.png" alt=""></div>
+                <div class="item" style="--position: 7"><img src="./images/o1.png" alt=""></div>
+                <div class="item" style="--position: 8"><img src="./images/Pro2.png" alt=""></div>
+                <div class="item" style="--position: 9"><img src="./images/e1.png" alt=""></div>
+            </div>
+        </div>
+
+    </div>
+    </section>
+
+    <!-- Project section -->
+     <section   >
+    <h1 class="section-title fancy-heading my-projects-heading"   >🚀 My Projects 👨‍💻</h1>
+    <div class="project-card"   >
+        <div class="project-vidbox autoBlur">
+            <img src="./images/cosdvl ss.png" alt="" style="width: 520px; height: auto; border-radius: 30px;">
+        </div>
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif;">Cosdvl <span class="gradient">Pharma</span>
+                Industries</h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                COSDVL Pharmaceuticals is a forward-thinking skincare company committed to redefining
+                dermatological excellence. With a focus on scientific innovation, natural ingredients, and safe
+                formulations, we offer a wide range of skin care solutions that cater to all skin types.
+            </p>
+            <a href="https://cosdvlpharma.com/" target="_blank" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+        </div>
+    </div>
+
+
+    <div class="project-card"   >
+        <div class="project-vidbox autoBlur">
+            <img src="./images/amot ss.png" alt="" style="width: 520px; height:auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif">Amit English <span class="gradient">High
+                </span>school</h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                A responsive school website designed for Amit English High School & Convent, Nagpur. It
+                provides
+                clear information about the institution, including admission, curriculum, facilities, and
+                student services — all presented with clean layout and navigation.
+            </p>
+            <a href="https://www.amitschools.com/" target="_blank" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-vidbox autoBlur">
+            <img src="./images/engter ss.png" alt="" style="width: 520px; height:auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif">ENGTERN <span class="gradient">Landing</span> Page
+            </h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                A responsive and conversion-focused landing page built for ENGTERN, an English language and
+                public speaking platform.
+                The page features bold CTAs, chat support, and engaging visual hierarchy to boost demo
+                bookings
+                and user interaction.
+            </p>
+            <a href="https://www.engtern.com/" target="_blank" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-vidbox autoBlur">
+            <img src="./project images/balpande.png" alt="" style="width: 520px; height: auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif"> Balpande <span class="gradient">
+                    Industries</span>Website</h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                Balpande Industries presents a professional and value-driven identity with the tagline, "The
+                Best Place On The Earth Where Business Is Ethics & Work Is Worship." It features a bold
+                triangular logo in blue and pink, symbolizing progress and dynamism.
+            </p>
+            <a href="http://balpandeindustries.com/" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-vidbox autoBlur">
+            <img src="./project images/gym project.png" alt=""
+                style="width: 520px; height: auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif">Revolve <span class="multiple-text">Fitness</span> Gym
+            </h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                Revolve Fitness delivers a bold and motivating message with the tagline, “Wake Up. It’s Time To
+                Improve.” It emphasizes high-quality strength and cardio equipment, encouraging users to begin
+                their fitness journey.
+            </p>
+            <a href="https://www.revolvefitness.in/" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-vidbox autoBlur">
+            <img src="./project images/nagpur dial.png" alt=""
+                style="width: 520px; height: auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif">NAGPUR <span class="multiple-text">Dial</span>
+                Page</h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                Nagpurdial.com serves as a comprehensive local directory and information hub for the city of
+                Nagpur. It connects users with essential services, businesses, events, and community updates in
+                a clean and user-friendly layout. With intuitive navigation and easy access to categories like
+                healthcare, education, foode in Nagpur.
+            </p>
+            <a href="http://nagpurdial.com/" target="_blank" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-vidbox autoBlur">
+            <img src="./project images/psk project.png" alt=""
+                style="width: 520px; height:auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif">PSK <span class="multiple-text">Technologies</span>
+                Pvt.Ltd</h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                PSK Technologies Pvt. Ltd. reflects a modern IT and training company committed to delivering
+                quality education and digital solutions. With a professional layout, it highlights services like
+                software development, industrial training, and placement support. Clear navigation and contact
+                details ensure users can easily explore offerings, making PSK a reliable platform for both
+                students and businesses seeking IT expertise.
+            </p>
+            <a href="https://pskitservices.com/" target="_blank" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-vidbox autoBlur">
+            <img src="./project images/profilix project.png" alt=""
+                style="width: 520px; height:auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif">PROFILIX <span class="multiple-text">Webcoder</span>
+                Page</h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                Prolific WebCoder IT Services emphasizes innovative digital solutions for businesses with the
+                tagline “Better Solutions For Your Business.” The vibrant blue and white layout, paired with
+                modern web development graphics, highlights their expertise in technologies like HTML5, CSS3,
+                PHP, and more
+            </p>
+            <a href="https://prolificwebcoder.com/" target="_blank" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+        </div>
+    </div>
+
+
+
+    <div class="project-card">
+        <div class="project-vidbox autoBlur">
+            <img src="./project images/vardhan project.png" alt=""
+                style="width: 520px; height: auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif">VARDHAN <span class="multiple-text">Sez
+                </span>Consultant </h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                Vardhan SEZ Consultant presents a professional and tech-driven look, emphasizing its role in
+                offering specialized SEZ consultancy services. With a dynamic visual of global connectivity and
+                industrial development, the site highlights its commitment to supporting developers,
+                co-developers, and SEZ units.
+            </p>
+            <a href="https://www.vardhansez.com/" target="_blank" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-vidbox autoBlur">
+            <img src="./project images/becon ss.png" alt="" style="width: 520px; height: auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif">BEACON <span class="gradient">Academy</span>Page
+            </h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                Beacon Academy promotes a vision of academic excellence with the slogan "Empowering Education
+                For A Brighter Future." With a visually appealing design featuring educational imagery and a
+                motivating message, the site highlights its commitment to lifelong learning and student growth.
+            </p>
+            <a href="https://beaconacademynagpur.in/" target="_blank" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-vidbox autoBlur">
+            <img src="./project images/wires project.png" alt=""
+                style="width: 520px; height:auto; border-radius: 30px;">
+        </div>
+
+        <div class="project-info fadein-left">
+            <h1 style="font-family: 'Times New Roman', Times, serif">MALUWELD<span
+                    class="gradient">Industries</span>Manufactures</h1>
+            <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                Maluweld presents a bold and industrial theme, showcasing its identity as one of India’s leading
+                manufacturers of all types of welding electrodes and wires. With striking visuals of welding in
+                action and strong typography, it highlights product quality and industry expertise.
+            </p>
+            <a href="https://www.maluweld.com/" target="_blank" style="text-decoration: none;">
+                <button style="font-size: medium;color: #f6f0f0;"><i class='bx bx-link-external'></i>
+                    See More</button></a>
+        </div>
+    </div><br>
+    </section>
+<!-- Gallary -->
+ <br>
+ <section class="first10">
+    
+        <div class="big">
+             <h1 class="section-title fancy-heading Gallary-heading"   >  Gallary  </h1> 
+            <div class="small">
+                <img src="./mam_photos/13.jpg" alt="" class="img_1">
+                <img src="./mam_photos/26.jpg" alt=""  class="img_1">
+                <img src="./mam_photos/7.jpg" alt="" class="img_1">
+            </div>
+            <div class="small">
+                <img src="./mam_photos/50.jpg" alt="" class="img_1">
+                <img src="./mam_photos/51.jpg" alt="" class="img_1">
+                <img src="./mam_photos/52.jpg" alt="" class="img_1">
+            </div>
+            <div class="small">
+                <img src="./mam_photos/53.jpg" alt="" class="img_1">
+                <img src="./mam_photos/54.jpg" alt="" class="img_1">
+                <img src="./mam_photos/55.jpg" alt="" class="img_1">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact section -->
+         <h1 class="section-title fancy-heading my-contact-heading">GET IN TOUCH</h1>
+     <div class="contact-container">
+        <div class="form-section">
+            <h1>CONTACT US</h1>
+            <label >Your Name</label>
+            <input type="text" placeholder="What's your good name?" />
+            <label>Your Email</label>
+            <input type="email" placeholder="What's your web address?" />
+            <label>Your Message</label>
+            <textarea placeholder="What you want to say?"></textarea>
+            <button onclick="handleSubmit()">Send</button>
+        </div>
+       <div class="image-section">
+            <video width="700" height="600" autoplay muted loop>
+                <source src="./videos/contact form.mp4" type="video/mp4" alt="Rotating globe" class="rotating-image">
+                Your browser does not support the video tag.
+            </video>
+
+        </div>
+    </div> 
+
+ 
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social">
+            <a href="#"><i class='bx bxl-linkedin'></i></a>
+            <a href="#"><i class='bx bxl-github'></i></a>
+            <a href="#"><i class='bx bxl-facebook'></i></a>
+            <a href="#"><i class='bx bxl-instagram'></i></a>
+        </div>
+        <p class="copyright">© GK - All Rights Reserved</p>
+    </footer>
+
+    <!-- home typotext -->
+      <script>
+    const phrases = [
+      "MERN Developer",
+      "Front-End Developer",
+      "Back-End Developer",
+      "Creative Coder"
+    ];
+
+    const el = document.getElementById("typing-text");
+    let currentPhrase = 0;
+    let currentChar = 0;
+    let isDeleting = false;
+
+    function type() {
+      const phrase = phrases[currentPhrase];
+      if (isDeleting) {
+        currentChar--;
+      } else {
+        currentChar++;
+      }
+
+      el.textContent = phrase.substring(0, currentChar);
+
+      if (!isDeleting && currentChar === phrase.length) {
+        isDeleting = true;
+        setTimeout(type, 1500);
+      } else if (isDeleting && currentChar === 0) {
+        isDeleting = false;
+        currentPhrase = (currentPhrase + 1) % phrases.length;
+        setTimeout(type, 300);
+      } else {
+        setTimeout(type, isDeleting ? 50 : 100);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", type);
+  </script>
+   
+
+
+</body>
+
+</html>
